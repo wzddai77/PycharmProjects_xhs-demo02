@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}小红书 · 登录{% endblock %}
+{% block content %}
+<h1>登录</h1>
+<div class="sub">支持 <b>用户名</b> / <b>邮箱</b> / <b>手机号</b> 登录。</div>
+
+<form method="post" action="{{ url_for('auth.login') }}">
+  <label>账号（用户名 / 邮箱 / 手机号）</label>
+  <input name="identifier" placeholder="如 xhs_user01 或 you@example.com 或 138xxxx8888" required>
+  <label>密码</label>
+  <input type="password" name="password" placeholder="输入密码" required>
+  <button class="btn" type="submit">登录</button>
+  <a class="btn secondary" href="{{ url_for('auth.register') }}" style="text-align:center">去注册</a>
+</form>
+{% endblock %}

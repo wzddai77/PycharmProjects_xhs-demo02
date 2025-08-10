@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}小红书 · 我的{% endblock %}
+{% block content %}
+<h1>你好，{{ display_name }}</h1>
+<div class="sub">这是一个演示用个人页。你已成功登录。</div>
+<ul>
+  <li>用户名：<b>{{ username }}</b></li>
+  <li>昵称：<b>{{ nickname or '（未设置）' }}</b></li>
+</ul>
+
+<div class="split"></div>
+
+<h2 style="font-size:18px;margin:0 0 8px">发帖子</h2>
+<form method="post" action="{{ url_for('main.create_post') }}">
+  <label>内容</label>
+  <textarea name="content" maxlength="2000" placeholder="分享此刻的想法…（仅文本演示）" required></textarea>
+  <button class="btn" type="submit">发布</button>
+</form>
+
+<div class="split"></div>
+
+<h2 style="font-size:18px;margin:0 0 8px">我的帖子</h2>
+<div class="feed">
+  {% if posts %}
+    {% for p in posts %}
+      <div class="card">
+        <div class="meta">
+          <div>#{{ p.id }}</div>
+          <div>{{ p.created_at }}</div>
+        </div>
+        <div class="content">{{ p.content | e }}</div>
+        <div class="actions">
+          <form method="post" action="{{ url_for('main.delete_post', post_id=p.id) }}" onsubmit="return confirm('确认删除该帖子？');">
+            <button class="btn danger" type="submit">删除</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="hint">还没有发布任何内容。</div>
+  {% endif %}
+</div>
+
+<form method="post" action="{{ url_for('auth.logout') }}" style="margin-top:16px">
+  <button class="btn secondary" type="submit">退出登录</button>
+</form>
+{% endblock %}
